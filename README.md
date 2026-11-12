@@ -212,7 +212,20 @@ Repeat this procedure for each of the four subsampled training GWAS sets generat
 * Use the subsampled tuning GWAS and format them according to the required MIXPRS summary statistics format detailed in **Section 4**.
   We assume the formatted subsampled tuning GWAS file is named as follows:
   `${output_path}/subsample/MIXPRS/${trait}_prune_snplist_1_${pop}_tune_MIXPRS_approxTRUE_ratio3.00_repeat${repeat}.txt`
-* Use the LD-pruned PRS (beta files) obtained from **Step 2.1**.
+* Use the LD-pruned PRS (beta files) obtained from **Step 2.1**. Each beta file should contain a single PRS in the following format (including the header line):
+  ```
+  SNP         A1  BETA
+  rs3131969   A   -1.23e-04
+  rs1048488   C    5.67e-05
+  rs1806509   C    2.41e-04
+  ...
+  ```
+  Here
+  * `SNP`: SNP rsID.
+  * `A1`: Effect allele.
+  * `BETA`: Per-allele effect size of A1.
+
+  Columns are read by position, so they must appear in this order. The header names themselves can differ (e.g., `post_beta`).
 * Default parameters for this step are:
   * `indep_approx=TRUE`: uses an identity covariance matrix for the pruned SNPs instead of LD reference panels (the `--ref_dir` flag is still required).
   * `selection_criterion=NNLS`: employs the Lawson–Hanson Non-Negative Least Squares (NNLS) algorithm to estimate non-negative PRS combining weights.
